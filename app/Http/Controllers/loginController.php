@@ -28,14 +28,6 @@ class loginController extends Controller
         }
         Auth::guard('web')->login($user);
         if($user->role==='SuperAdmin'){
-            // $adminIds = User::where('created_by', $user->id)->where('role', 'Admin')->pluck('id')->toArray();
-            // $memberIds = User::whereIn('created_by', $adminIds)->where('role', 'Member')->pluck('id')->toArray();
-            // $allUserIds = array_merge([$user->id], $adminIds, $memberIds);
-            // $urlData = ShortUrl::whereIn('user_id', $allUserIds)->with('user')->get();
-            // $data = User::whereIn('id', array_merge($adminIds, $memberIds))->get();
-            // // dd("urlData is ",$urlData, "data is ",$data);
-            // return view('dashboard', compact('data', 'urlData'));
-            // =========================
     // 1️⃣ Get all admins
     // =========================
     $admins = User::where('created_by', $user->id)
